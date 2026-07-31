@@ -7,6 +7,9 @@ QtObject {
     property var bar_section_margin: 6;
     property var bar_section_spacing: 2;
 
+    property var launcher_width: 200;
+    property var launcher_height: 400;
+
     property var dot_cell_size: font_size_medium *1.3;
     property var dot_size: font_size_medium * 1.0;
     property var dot_border_thickness: 1.5;

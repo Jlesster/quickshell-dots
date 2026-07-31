@@ -101,12 +101,6 @@ Pill {
             font { family: Config.font_family; pixelSize: Config.font_size_small; bold: true }
         }
 
-        MouseArea {
-            anchors.fill: parent
-            visible: !root.expanded
-            onClicked: root.expanded = true
-        }
-
         Item {
             visible: root.expanded
             anchors.fill: parent
@@ -164,9 +158,11 @@ Pill {
                         text = "";
                         root.expanded = false;
                         event.accepted = true;
+                        root.suggestion = "";
                     } else if (event.key === Qt.Key_Return) {
                         if (text.length > 0) Quickshell.execDetached(["sh", "-c", text]);
                         text = "";
+                        root.suggestion = "";
                         root.expanded = false;
                         event.accepted = true;
                     } else if (event.key === Qt.Key_Tab) {
@@ -174,6 +170,7 @@ Pill {
                             text = root.suggestion;
                             cursorPosition = text.length;
                             root.updateSuggestion(text);
+                            root.suggestion = "";
                         }
                         event.accepted = true;
                     }

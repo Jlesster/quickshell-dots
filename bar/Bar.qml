@@ -9,6 +9,8 @@ import "../widgets"
 import "../primitives"
 
 Item {
+    id: root
+
     anchors.fill: parent;
 
     property alias run_expanded: run.expanded;
@@ -31,6 +33,16 @@ Item {
         spacing: Config.bar_section_spacing;
 
         Run{ id: run; }
+
+        Loader {
+            id: launcherAnchorLoader
+            Layout.preferredWidth: 24
+            Layout.preferredHeight: 24
+            active: root.QsWindow !== null
+            sourceComponent: OverlayAnchor {
+                state: LauncherState
+            }
+        }
     }
 
     RowLayout {

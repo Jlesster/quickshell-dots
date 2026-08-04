@@ -19,54 +19,10 @@ Pill {
         id:crt_scale;
         origin.x: root.width / 2;
         origin.y: root.height / 2;
-        xScale: 0;
-        yScale: 0;
-    }
-
-    onExpandedChanged: {
-        if(expanded) {
-            hide_anim.stop();
-            root.visible = true;
-            show_anim.start();
-        } else {
-            show_anim.stop();
-            hide_anim.start();
-        }
-    }
-
-    ParallelAnimation {
-        id:show_anim;
-        NumberAnimation {
-            target: crt_scale;
-            property: "xScale";
-            from: 0; to: 1;
-            duration: 330;
-            easing.type: Easing.OutExpo;
-        }
-        NumberAnimation {
-            target: crt_scale;
-            property: "yScale";
-            from: 0; to: 1;
-            duration: 220;
-            easing.type: Easing.OutExpo;
-        }
-    }
-    ParallelAnimation {
-        id:hide_anim;
-        NumberAnimation {
-            target: crt_scale;
-            property: "yScale";
-            from: 1; to: 0;
-            duration: 220;
-            easing.type: Easing.OutExpo;
-        }
-        NumberAnimation {
-            target: crt_scale;
-            property: "xScale";
-            from: 1; to: 0;
-            duration: 330;
-            easing.type: Easing.OutExpo;
-        }
+        xScale: root.expanded ? 1 : 0;
+        yScale: root.expanded ? 1 : 0;
+        Behavior on xScale { NumberAnimation { duration: 330; easing.type: Easing.OutExpo; } }
+        Behavior on yScale { NumberAnimation { duration: 220; easing.type: Easing.OutExpo; } }
     }
 
     // Populate the command list once at startup instead of shelling out per keystroke.

@@ -25,8 +25,8 @@ QtObject {
     property var pill_radius: 12
     property var pill_border_thickness: 2
 
-    property var pill_bg_color: Colors.surface0
-    property var pill_border_color: Colors.base
+    property var pill_bg_color: Colors.base
+    property var pill_border_color: Colors.mantle
 
     property var font_family: "Maple Mono NF"
     property var font_size_small: 14

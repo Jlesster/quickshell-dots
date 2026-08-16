@@ -11,7 +11,6 @@ ExpandablePill {
     id: root
 
     expanded: LauncherState.launcher_expanded
-    collapsedSize: 24
     maxExpandedWidth: Config.launcher_width
     maxExpandedHeight: Config.launcher_height
     pad: 4
@@ -98,9 +97,9 @@ ExpandablePill {
                         score
                 })
             }
-            scored.sort((a, b) => b.score - a.score)
-            results = scored.slice(0, resultsList.maxVisibleResults)
         }
+        scored.sort((a, b) => b.score - a.score)
+        results = scored.slice(0, resultsList.maxVisibleResults)
     }
 
     function runResult(result) {
@@ -114,6 +113,7 @@ ExpandablePill {
             const cmd = typed.startsWith("/") ? typed.substring(1) : typed
             Quickshell.execDetached(["sh", "-c", cmd])
         }
+        promptInput.text = "";
     }
 
     Item {

@@ -11,7 +11,6 @@ ExpandablePill {
     id: root
 
     expanded: LauncherState.clipboard_expanded
-    collapsedSize: 24
     maxExpandedWidth: Config.clipboard_width
     pad: 4
 
@@ -47,7 +46,7 @@ ExpandablePill {
     Connections {
         target: LauncherState
         function onClipboard_expandedChanged() {
-            if(!LauncherState.clipboard_expanded) root.reloadClips()
+            if(LauncherState.clipboard_expanded) root.reloadClips()
             else {
                 updateResults("")
                 promptInput.setText("")
@@ -70,23 +69,22 @@ ExpandablePill {
                 scored.push({
                         kind: "clip",
                         label: clip,
-                        icon: "",
+                        index: parseInt(clip.split("\t")[0], 10),
                         score: 0
                 })
             }
-            results = scored
         } else {
             for(const clips of clipboardEntries) {
                 const score = Fuzzy.fuzzyMatch(typed, clips)
                 if(score !== null) scored.push({
                         kind: "clip",
                         label: clips,
-                        icon: "",
+                        index: parseInt(clips.split("\t")[0], 10),
                         score
                 })
             }
-            scored.sort((a, b) => b.score - a.score)
         }
+        scored.sort((a, b) => b.index - a.index)
         results = scored.slice(0, resultsList.maxVisibleResults)
     }
 

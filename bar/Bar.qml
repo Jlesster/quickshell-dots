@@ -55,6 +55,6 @@ Item {
         spacing: Config.bar_section_spacing;
 
         Stats{ Layout.alignment: Qt.AlignVCenter; }
-        Clock{ Layout.alignment: Qt.AlignVCenter; }
+        SystemInformation{ Layout.alignment: Qt.AlignVCenter; }
     }
 }

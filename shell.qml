@@ -9,8 +9,45 @@ import "config"
 import "bar"
 import "widgets"
 import "primitives"
+import "services"
+import "state"
 
 ShellRoot {
+    Component.onCompleted: NotificationService.server
+
+    PanelWindow {
+        id: pillOverlay
+        anchors { top: true; left: true; right: true; bottom: true; }
+        color: Colors.transparent
+        exclusionMode: ExclusionMode.Ignore
+        WlrLayershell.layer: WlrLayer.Overlay
+        WlrLayershell.keyboardFocus:
+        PillOverlayState.expanded ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
+
+        mask: Region { item: PillOverlayState.expanded ? overlayLoader : null }
+
+        Loader {
+            id: overlayLoader
+            active: PillOverlayState.expanded !== null
+            sourceComponent: PillOverlayState.activeContent
+            x: PillOverlayState.anchorX + PillOverlayState.anchorWidth - (item ? item.width : 0)
+            y: PillOverlayState.anchorY + PillOverlayState.anchorHeight
+
+            transform: Scale {
+                origin.x: overlayLoader.item ? overlayLoader.item.width / 2 : 0
+                origin.y: 0
+                xScale: 1
+                yScale: PillOverlayState.expanded ? 1 : 0
+                Behavior on xScale {
+                    NumberAnimation { duration: 220; easing.type: Easing.OutExpo }
+                }
+                Behavior on yScale {
+                    NumberAnimation { duration: 220; easing.type: Easing.OutExpo }
+                }
+            }
+        }
+    }
+
     PanelWindow {
         id: root
 
@@ -61,6 +98,26 @@ ShellRoot {
 
         }
     }
+
+    // PanelWindow {
+    //     id: osdOverlay
+    //     anchors { bottom: true; left: true; right: true; }
+    //     color: Colors.transparent
+    //     exclusionMode: ExclusionMode.Ignore
+    //     WlrLayershell.layer: WlrLayer.Overlay
+    //     WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+    //
+    //     implicitHeight: osdContent.implicitHeight + 48
+    //
+    //     mask: Region { item: osdContent }
+    //
+    //     Osd {
+    //         id: osdContent
+    //         anchors.horizontalCenter: parent.horizontalCenter
+    //         anchors.bottom: parent.bottom
+    //         anchors.bottomMargin: 24
+    //     }
+    // }
 
     IpcHandler {
         function open() { bar.run_expanded = true; }

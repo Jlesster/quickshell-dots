@@ -41,7 +41,7 @@ Pill {
         interval: 1;
         running: true;
         repeat: true;
-        onTriggered:{
+        onTriggered: {
             clock_date.text = Qt.formatDateTime(new Date(), "ddd-dd");
             clock_time.text = Qt.formatDateTime(new Date(), "HH:mm");
             clock_seconds.text = Qt.formatDateTime(new Date(), "ss");

@@ -123,10 +123,21 @@ Item {
         Pill {
             id: cpu
             Text {
-                text: " :" + cpu_usage + "%";
+                text: " ";
                 color: color_percentage(cpu, cpu_usage);
                 horizontalAlignment: Text.AlignLeft;
-                Layout.preferredWidth: stats_metrics.advanceWidth(":100%");
+                font {
+                    family: Config.font_family;
+                    pixelSize: Config.font_size_small;
+                    bold: true
+                }
+            }
+            Text {
+                text: " " + cpu_usage + "%";
+                color: color_percentage(cpu, cpu_usage);
+                Layout.fillWidth: true
+                Layout.preferredWidth: stats_metrics.advanceWidth("100%");
+                horizontalAlignment: Text.AlignRight;
                 font {
                     family: Config.font_family;
                     pixelSize: Config.font_size_small;
@@ -137,10 +148,21 @@ Item {
         Pill {
             id: ram
             Text {
-                text: " :" + ram_usage + "%";
+                text: " "
                 color: color_percentage(ram, ram_usage);
                 horizontalAlignment: Text.AlignLeft;
-                Layout.preferredWidth: stats_metrics.advanceWidth(":100%");
+                font {
+                    family: Config.font_family;
+                    pixelSize: Config.font_size_small;
+                    bold: true
+                }
+            }
+            Text {
+                text: " " + ram_usage + "%";
+                color: color_percentage(ram, ram_usage);
+                Layout.fillWidth: true
+                Layout.preferredWidth: stats_metrics.advanceWidth("100%");
+                horizontalAlignment: Text.AlignRight;
                 font {
                     family: Config.font_family;
                     pixelSize: Config.font_size_small;
@@ -151,10 +173,21 @@ Item {
         Pill {
             id: bat
             Text {
-                text: bat_icon_compute(bat_charge_state, bat_percent) + ":" + bat_percent + "%";
+                text: bat_icon_compute(bat_charge_state, bat_percent);
                 color: color_percentage(bat, bat_percent);
                 horizontalAlignment: Text.AlignLeft;
-                Layout.preferredWidth: stats_metrics.advanceWidth(":100%");
+                font {
+                    family: Config.font_family;
+                    pixelSize: Config.font_size_small;
+                    bold: true
+                }
+            }
+            Text {
+                text: " " + bat_percent + "%";
+                color: color_percentage(bat, bat_percent);
+                Layout.fillWidth: true
+                Layout.preferredWidth: stats_metrics.advanceWidth(" 100%");
+                horizontalAlignment: Text.AlignRight;
                 font {
                     family: Config.font_family;
                     pixelSize: Config.font_size_small;

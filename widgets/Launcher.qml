@@ -43,7 +43,7 @@ ExpandablePill {
 
     Connections {
         target: LauncherState
-        function onExpandedChanged() {
+        function onLauncher_expandedChanged() {
             if(!LauncherState.launcher_expanded) root.reloadDesktopApps()
             else {
                 promptInput.setText("")

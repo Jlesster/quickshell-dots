@@ -6,6 +6,7 @@ import Quickshell.Services.Notifications
 import QtQuick
 import QtQuick.Layouts
 import "../config"
+import "../primitives"
 
 Scope {
     id: root
@@ -46,12 +47,13 @@ Scope {
         ColumnLayout {
             id: column
             width: parent.width
+            implicitHeight: card.modelData.height
             spacing: 10
 
             Repeater {
                 model: root.server.trackedNotifications
 
-                delegate: Rectangle {
+                delegate: Pill {
                     id: card
                     required property var modelData
 

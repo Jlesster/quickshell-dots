@@ -69,7 +69,6 @@ Rectangle {
                 //     MouseArea { anchors.fill: parent; onClicked: parent.active = !parent.active }
                 // }
             }
-            Separator{ Layout.fillWidth: true }
             RowLayout {
                 Layout.fillWidth: true
                 Text {
@@ -82,16 +81,20 @@ Rectangle {
                         bold: true;
                     }
                 }
-                Text {
-                    Layout.fillWidth: true
-                    text: "Clear"
-                    color: Colors.red
-                    font {
-                        family: Config.font_family;
-                        pixelSize: Config.font_size_small;
-                        bold: true;
-                    }
+                Item {
+                    Layout.preferredWidth: clearText.implicitWidth
+                    Layout.preferredHeight: clearText.implicitHeight
                     visible: NotificationService.list.count > 0
+                    Text {
+                        id: clearText
+                        text: "Clear"
+                        color: Colors.red
+                        font {
+                            family: Config.font_family;
+                            pixelSize: Config.font_size_small;
+                            bold: true;
+                        }
+                    }
                     MouseArea { anchors.fill: parent; onClicked: NotificationService.clear() }
                 }
             }

@@ -15,6 +15,7 @@ ExpandablePill {
     pad: 4
 
     property string suggestion: ""
+    property string currentFilter: ""
     property var clipboardEntries: []
     property var results: []
 
@@ -33,7 +34,7 @@ ExpandablePill {
                 root.clipboardEntries = text.trim()
                 .split("\n")
                 .filter(c => c.length > 0)
-                root.updateResults("")
+                root.updateResults(root.currentFilter)
             }
         }
     }
@@ -48,6 +49,7 @@ ExpandablePill {
         function onClipboard_expandedChanged() {
             if(LauncherState.clipboard_expanded) root.reloadClips()
             else {
+                root.currentFilter = ""
                 updateResults("")
                 promptInput.setText("")
             }
@@ -69,6 +71,7 @@ ExpandablePill {
                 scored.push({
                         kind: "clip",
                         label: clip,
+                        icon: "",
                         index: parseInt(clip.split("\t")[0], 10),
                         score: 0
                 })
@@ -79,6 +82,7 @@ ExpandablePill {
                 if(score !== null) scored.push({
                         kind: "clip",
                         label: clips,
+                        icon: "",
                         index: parseInt(clips.split("\t")[0], 10),
                         score
                 })
@@ -96,8 +100,10 @@ ExpandablePill {
 
     function copyHighlightedOrTyped(typed) {
         if(resultsList.currentIndex >= 0) resultsList.activateCurrent()
-        else if(typed.length > 0)
-        Quickshell.execDetached(["sh", "-c", "cliphist decode " + typed + " | wl-copy"])
+        else if(typed.length > 0 && results.length > 0) {
+            resultsList.currentIndex = 0
+            resultsList.activateCurrent()
+        }
     }
 
     Item {
@@ -120,7 +126,7 @@ ExpandablePill {
             suggestion: root.suggestion
             font: root.uiFont
 
-            onEdited: (t) => root.updateResults(t)
+            onEdited: (t) => { root.currentFilter = t; root.updateResults(t) }
             onAccepted: (t) => { root.copyHighlightedOrTyped(t); root.close(); }
             onCancelled: root.close()
             onTabPressed: {

@@ -11,9 +11,14 @@ ExpandableBarPill {
 
     Pill {
         id: pill
+        height: 26
         hideBottomBorder: root.isExpanded
         bottomLeftRadius: root.isExpanded ? 0 : Config.pill_radius
         bottomRightRadius: root.isExpanded ? 0 : Config.pill_radius
+
+        BluetoothService{}
+        Separator{}
+        // bottom rect anims
         Behavior on bottomLeftRadius { NumberAnimation {
                 duration: 180; easing.type: Easing.OutExpo
             } }
@@ -21,6 +26,7 @@ ExpandableBarPill {
                 duration: 180; easing.type: Easing.OutExpo
             } }
 
+        // clock
         Text {
             id: clock_date;
             color: Colors.sky;
@@ -54,6 +60,7 @@ ExpandableBarPill {
             text: Qt.formatDateTime(new Date(), "ss");
         }
 
+        // clock timer
         Timer {
             interval: 1000;
             running: true;

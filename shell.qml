@@ -14,7 +14,6 @@ import "state"
 
 ShellRoot {
     Component.onCompleted: NotificationService.server
-
     PanelWindow {
         id: pillOverlay
         anchors { top: true; left: true; right: true; bottom: true; }
@@ -24,8 +23,7 @@ ShellRoot {
         WlrLayershell.keyboardFocus:
         PillOverlayState.expanded ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
 
-        mask: Region { item: PillOverlayState.expanded ? overlayLoader : null }
-
+        mask: Region { item: PillOverlayState.expanded ? overlayLoader.item : null }
         Loader {
             id: overlayLoader
             active: PillOverlayState.expanded !== null
@@ -58,8 +56,7 @@ ShellRoot {
         WlrLayershell.keyboardFocus:
         (bar.run_expanded) ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None;
 
-        Bar{ id: bar }
-
+    Bar{ id: bar; screenName: root.screen.name }
     }
 
     PanelWindow {
@@ -99,25 +96,26 @@ ShellRoot {
         }
     }
 
-    // PanelWindow {
-    //     id: osdOverlay
-    //     anchors { bottom: true; left: true; right: true; }
-    //     color: Colors.transparent
-    //     exclusionMode: ExclusionMode.Ignore
-    //     WlrLayershell.layer: WlrLayer.Overlay
-    //     WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
-    //
-    //     implicitHeight: osdContent.implicitHeight + 48
-    //
-    //     mask: Region { item: osdContent }
-    //
-    //     Osd {
-    //         id: osdContent
-    //         anchors.horizontalCenter: parent.horizontalCenter
-    //         anchors.bottom: parent.bottom
-    //         anchors.bottomMargin: 24
-    //     }
-    // }
+    PanelWindow {
+        id: osdOverlay
+        anchors { bottom: true; left: true; right: true; }
+        color: Colors.transparent
+        exclusionMode: ExclusionMode.Ignore
+        WlrLayershell.layer: WlrLayer.Overlay
+        WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+
+        implicitHeight: osdContent.implicitHeight + 48
+        visible: OSDService.shouldShowOsd
+
+        mask: Region { item: osdContent }
+
+        Osd {
+            id: osdContent
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: 24
+        }
+    }
 
     IpcHandler {
         function open() { bar.run_expanded = true; }

@@ -14,6 +14,7 @@ Item {
     anchors.fill: parent;
 
     property alias run_expanded: run.expanded;
+    required property string screenName
 
     RowLayout {
         id: left;
@@ -23,7 +24,7 @@ Item {
             leftMargin: Config.bar_section_margin;
         }
         spacing: Config.bar_section_spacing;
-        Workspaces{ Layout.alignment: Qt.AlignVCenter; }
+        Workspaces{ Layout.alignment: Qt.AlignVCenter; outputName: root.screenName }
     }
 
     RowLayout {

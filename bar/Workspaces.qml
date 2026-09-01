@@ -1,14 +1,20 @@
 import QtQuick
-import Quickshell.Hyprland
 import "../config"
+import "../services"
 import "../primitives"
 
 Item {
     id: root
 
-    readonly property int active_index: (Hyprland.focusedWorkspace?.id ?? 1) - 1
-    // display_index is what the blob actually renders at. It mirrors
-    // active_index UNLESS we're mid-drag, in which case the drag owns it.
+    required property string outputName   // wl_output name — "DP-1", "eDP-1", etc.
+
+    readonly property var tagState: DwlIpc.outputs[outputName] ?? {}
+    readonly property int active_index: {
+        const mask = tagState.seltags || 1;
+        for (let i = 0; i < 9; i++)
+            if (mask & (1 << i)) return i;
+        return 0;
+    }
     property int display_index: active_index
 
     onActive_indexChanged: if (!blob.dragging) display_index = active_index
@@ -22,7 +28,6 @@ Item {
             implicitWidth: root.implicitWidth
             implicitHeight: root.implicitHeight
 
-            // ── Ticks: purely visual now, no MouseArea per-tile ──────────
             Row {
                 anchors.fill: parent
 
@@ -33,7 +38,7 @@ Item {
                         height: Config.dot_cell_size
 
                         readonly property bool occupied:
-                        Hyprland.workspaces.values.find(w => w.id === index + 1) !== undefined
+                            ((root.tagState.occ || 0) & (1 << index)) !== 0
 
                         Rectangle {
                             anchors.centerIn: parent
@@ -95,7 +100,7 @@ Item {
 
                     blob.dragging = false
                     root.display_index = clamped
-                    Hyprland.dispatch("hl.dsp.focus({ workspace = " + (clamped + 1) + " })")
+                    DwlIpc.setTag(root.outputName, clamped)
                 }
             }
         }

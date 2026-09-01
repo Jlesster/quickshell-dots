@@ -8,6 +8,7 @@ QtObject {
     property var bar_section_spacing: 2;
 
     property var launcher_width: 400;
+    property var launcher_height: 10;
     property var launcher_rows: 8;
     property var launcher_scroll_off: 3;
 
@@ -29,7 +30,7 @@ QtObject {
     property var pill_border_color: Colors.mantle
 
     property var font_family: "Maple Mono NF"
-    property var font_size_small: 14
-    property var font_size_medium: 18
-    property var font_size_large: 20
+    property var font_size_small: 16
+    property var font_size_medium: 19
+    property var font_size_large: 22
 }

@@ -1,1 +1,4 @@
 singleton NotificationService 1.0 NotificationService.qml
+singleton OSDService 1.0 OSDService.qml
+singleton DwlIpc 1.0 DwlIpc.qml
+BluetoothService 1.0 BluetoothService.qml
